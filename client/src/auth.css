@@ -1,0 +1,126 @@
+.auth-message {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid #ead7c7;
+  border-radius: 3px;
+  background: #fbf4ed;
+  color: #76523e;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.password-input-wrap input {
+  width: 100%;
+  padding-right: 46px;
+}
+
+.password-visibility-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #53624f;
+  cursor: pointer;
+}
+
+.password-visibility-toggle:hover {
+  background: #edf1e9;
+}
+
+.password-visibility-toggle:focus-visible {
+  outline: 2px solid #829b75;
+  outline-offset: 1px;
+}
+
+:root[data-theme="dark"] .password-visibility-toggle {
+  color: #c4d3bb;
+}
+
+:root[data-theme="dark"] .password-visibility-toggle:hover {
+  background: #344337;
+}
+
+.auth-message button {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #40583a;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.login-role-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 1px 0 3px;
+}
+
+.login-role-picker > span {
+  color: var(--theme-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.login-role-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.login-role-option {
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  background: var(--theme-soft);
+  color: var(--theme-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.login-role-option:hover {
+  border-color: var(--theme-accent);
+}
+
+.login-role-option.active {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent);
+  color: #fff;
+}
+
+:root[data-theme="dark"] .login-role-option.active {
+  color: #172019;
+}
+
+@media (max-width: 420px) {
+  .login-role-options {
+    gap: 4px;
+  }
+
+  .login-role-option {
+    padding: 6px 4px;
+    font-size: 10px;
+  }
+}
