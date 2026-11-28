@@ -19,6 +19,8 @@ Database collections
 - Leads: bulk enquiries, contact details, requested products and quantities, status, notes, assignment, and follow-up date.
 - Payment events: provider webhook event IDs and processing details, with uniqueness enforced for duplicate protection.
 - Sessions: hashed refresh tokens, expiration, and revocation details.
+
+  For Test logins 
 Problem 1: Last item in stock
 When an order is placed, the backend reserves each item with a MongoDB conditional update that decrements stock only when the available quantity is sufficient. The stock changes and order creation run in a transaction, so concurrent requests cannot both buy the final unit. If any item in a multi-product order is unavailable, the transaction rolls back all reservations. Cancellation or payment failure releases reserved stock through guarded state transitions so it is restored at most once.
 Problem 2: Payment succeeds but the customer leaves
